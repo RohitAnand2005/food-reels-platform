@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example environment files
+!.env.example
+!**/.env.example
+
+# Build output
+dist/
+**/dist/
+
+# Logs
+*.log
+
+# Old project folders - keep locally, don't upload
+Food Application/
+food-discovery-application/
+food-reels-application/
+
+# OS files
+.DS_Store
+Thumbs.db

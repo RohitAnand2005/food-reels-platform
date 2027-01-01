@@ -1,0 +1,268 @@
+
+@import './theme.css';
+
+/* Main profile layout */
+.profile-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-6);
+    padding-bottom: calc(var(--space-8) + 64px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Profile information card */
+.profile-header {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Logo and business details */
+.profile-meta {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+}
+
+.profile-avatar {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #365f51, #1c3540);
+    border: 2px solid #557b70;
+    color: #f7f5e9;
+    font-size: 1.9rem;
+    font-weight: 750;
+    letter-spacing: -0.05em;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.profile-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+/* Business name, address and contact pills */
+.profile-pill {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    width: fit-content;
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-business {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.profile-address {
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+}
+
+.profile-contact {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #8db9ff;
+    text-decoration: none;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.profile-contact:hover {
+    color: #b6d2ff;
+    border-color: #648fc5;
+    background: #2b405b;
+}
+
+.profile-contact:focus-visible {
+    outline: 2px solid #72a7ff;
+    outline-offset: 3px;
+}
+
+/* Video statistics */
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    border-top: 1px dashed var(--color-border);
+    padding-top: var(--space-6);
+}
+
+.profile-stat {
+    display: grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    gap: var(--space-2);
+}
+
+.profile-stat-label {
+    font-size: 1.15rem;
+    color: var(--color-text-secondary);
+}
+
+.profile-stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+/* Separator */
+.profile-sep {
+    width: 100%;
+    height: 1px;
+    border: none;
+    background: var(--color-border);
+}
+
+/* Three-column food video gallery */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    width: 100%;
+}
+
+.profile-grid-item {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #111827;
+}
+
+.profile-grid-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+}
+
+/* Empty state */
+.profile-page .empty-state {
+    padding: 30px 15px;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .profile-page {
+        padding: var(--space-5);
+    }
+
+    .profile-meta {
+        grid-template-columns: 85px minmax(0, 1fr);
+        gap: var(--space-4);
+    }
+
+    .profile-avatar {
+        width: 78px;
+        height: 78px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+    .profile-page {
+        padding: 20px;
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        gap: 22px;
+    }
+
+    .profile-header {
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .profile-meta {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 1.65rem;
+    }
+
+    .profile-info {
+        gap: 10px;
+    }
+
+    .profile-pill {
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+
+    .profile-business {
+        font-size: 1.15rem;
+    }
+
+    .profile-address,
+    .profile-contact {
+        font-size: 0.95rem;
+    }
+
+    .profile-stat-label {
+        font-size: 1rem;
+    }
+
+    .profile-stat-value {
+        font-size: 1.7rem;
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+    .profile-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .profile-header {
+        padding: 15px;
+    }
+
+    .profile-meta {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .profile-avatar {
+        width: 62px;
+        height: 62px;
+        font-size: 1.4rem;
+    }
+
+    .profile-business {
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,87 @@
+
+@import './theme.css';
+
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    background: rgba(12, 19, 31, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.14);
+    z-index: 50;
+}
+
+.bottom-nav__inner {
+    width: 100%;
+    max-width: 720px;
+    height: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #8e9bad;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.bottom-nav__item:hover,
+.bottom-nav__item.is-active {
+    color: #ffffff;
+}
+
+.bottom-nav__icon {
+    line-height: 0;
+}
+
+.bottom-nav__label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.bottom-nav__item:focus-visible {
+    outline: 2px solid #6ba5ff;
+    outline-offset: -4px;
+}
+
+@supports (padding: max(0px)) {
+    .bottom-nav {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+}
+
+@media (min-width: 768px) {
+    .bottom-nav {
+        height: 64px;
+    }
+
+    .bottom-nav__inner {
+        max-width: 560px;
+    }
+
+    .bottom-nav__item {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .bottom-nav__label {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bottom-nav__item {
+        transition: none;
+    }
+}
