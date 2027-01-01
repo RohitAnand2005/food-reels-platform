@@ -137,14 +137,14 @@ const ReelFeed = ({
                                 <div className="reel-action-group">
                                     <button
                                         onClick={onLike ? () => onLike(item) : undefined}
-                                        className={`reel-action ${item.isLiked ? "liked" : ""}`}
+                                        className="reel-action"
                                         aria-label="Like"
                                     >
                                         <svg
                                             width="22"
                                             height="22"
                                             viewBox="0 0 24 24"
-                                            fill={item.isLiked ? "currentColor" : "none"}
+                                            fill="none"
                                             stroke="currentColor"
                                             strokeWidth="2"
                                             strokeLinecap="round"
@@ -160,7 +160,7 @@ const ReelFeed = ({
 
                                 <div className="reel-action-group">
                                     <button
-                                        className={`reel-action ${item.isSaved ? "saved" : ""}`}
+                                        className="reel-action"
                                         onClick={onSave ? () => onSave(item) : undefined}
                                         aria-label="Bookmark"
                                     >
@@ -168,7 +168,7 @@ const ReelFeed = ({
                                             width="22"
                                             height="22"
                                             viewBox="0 0 24 24"
-                                            fill={item.isSaved ? "currentColor" : "none"}
+                                            fill="none"
                                             stroke="currentColor"
                                             strokeWidth="2"
                                             strokeLinecap="round"
