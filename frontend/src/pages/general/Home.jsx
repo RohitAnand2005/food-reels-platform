@@ -61,7 +61,7 @@
 
 
 
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 import api from "../../api";
 import "../../styles/reels.css";
 import ReelFeed from "../../components/ReelFeed";
@@ -78,7 +78,33 @@ const Home = () => {
                 setError("");
 
                 const response = await api.get("/api/food");
-                setVideos(response.data.foodItems || []);
+                // setVideos(response.data.foodItems || []);
+                const foodItems = response.data.foodItems || [];
+
+                const [likedResponse, savedResponse] = await Promise.all([
+                    api.get("/api/food/like"),
+                    api.get("/api/food/save")
+                ]);
+
+                const likedIds = new Set(
+                    (likedResponse.data.likedFoods || [])
+                        .filter(item => item.food)
+                        .map(item => item.food._id)
+                );
+
+                const savedIds = new Set(
+                    (savedResponse.data.savedFoods || [])
+                        .filter(item => item.food)
+                        .map(item => item.food._id)
+                );
+
+                setVideos(
+                    foodItems.map(video => ({
+                        ...video,
+                        isLiked: likedIds.has(video._id),
+                        isSaved: savedIds.has(video._id)
+                    }))
+                );
             } catch (error) {
                 setError(getApiErrorMessage(error, "Unable to load food videos."));
             } finally {
@@ -111,10 +137,15 @@ const Home = () => {
                         }
                         : video
                 )
+            
             );
+
+            return isLiked;
         } catch (error) {
             setError(getApiErrorMessage(error, "Unable to update like."));
         }
+
+        
     }
 
     async function saveVideo(item) {
@@ -140,6 +171,8 @@ const Home = () => {
                         : video
                 )
             );
+            return isSaved;
+            
         } catch (error) {
             setError(getApiErrorMessage(error, "Unable to update saved food."));
         }

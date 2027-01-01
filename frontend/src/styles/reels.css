@@ -281,3 +281,17 @@
     outline: 2px solid #ffffff;
     outline-offset: 3px;
 }
+
+/* Active like and save states */
+
+.reel-action.liked {
+    color: #ff3040;
+    background: rgba(255, 48, 64, 0.18);
+    border-color: rgba(255, 48, 64, 0.5);
+}
+
+.reel-action.saved {
+    color: #f5c542;
+    background: rgba(245, 197, 66, 0.18);
+    border-color: rgba(245, 197, 66, 0.5);
+} 
