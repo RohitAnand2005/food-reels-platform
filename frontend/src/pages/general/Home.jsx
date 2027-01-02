@@ -61,7 +61,7 @@
 
 
 
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 import api from "../../api";
 import "../../styles/reels.css";
 import ReelFeed from "../../components/ReelFeed";
